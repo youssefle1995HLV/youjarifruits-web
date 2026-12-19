@@ -88,7 +88,6 @@ p{margin:0}
 .gate{margin:0 auto;width:min(100%,440px)}
 .gate svg{width:100%;height:auto;overflow:visible}
 .gate .ln{fill:none;stroke:var(--terra-l);vector-effect:non-scaling-stroke}
-.gate .photo{transform-origin:80px 130px}
 .gate figcaption{font-size:13.5px;color:rgba(245,241,232,.62);text-align:center;padding:12px 0 22px}
 @media (min-width:900px){
   .hero{padding-top:56px}
@@ -96,8 +95,7 @@ p{margin:0}
   .hero-text{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .gate .photo{animation:settle 1.1s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes settle{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+  .gate{will-change:transform}
 }
 
 /* Secciones */
@@ -151,7 +149,8 @@ p{margin:0}
 #formatos{background:var(--paper);border-top:1px solid var(--line)}
 .prods{display:grid;gap:28px}
 .prod{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:start;align-content:start}
-.prod img{width:112px;height:112px;object-fit:cover;border-radius:56px 56px 4px 4px}
+.prod .ph{display:block;width:112px;height:112px;overflow:hidden;border-radius:56px 56px 4px 4px}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform}
 .prod h3{margin:4px 0 8px}
 .prod ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 6px}
 .prod li{font-size:14.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--cream)}
@@ -161,7 +160,7 @@ p{margin:0}
 @media (min-width:1080px){
   .prods{grid-template-columns:repeat(4,1fr);gap:32px}
   .prod{grid-template-columns:1fr}
-  .prod img{width:100%;height:auto;aspect-ratio:1;border-radius:999px 999px 4px 4px}
+  .prod .ph{width:100%;height:auto;aspect-ratio:1;border-radius:999px 999px 4px 4px}
 }
 
 /* Mercados y entregas */
@@ -243,7 +242,8 @@ footer .brand{margin:0;color:var(--cream)}
 .rm .stops h3{color:var(--navy)}
 
 /* Puertas del camión */
-#carga{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+#carga{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rm #carga .pin{overflow:hidden}
 .carga{display:grid;gap:40px;align-items:center}
 .carga .fact dl{margin-top:22px}
 .trailer{width:min(80%,340px);margin:0 auto}
@@ -269,6 +269,79 @@ footer .brand{margin:0;color:var(--cream)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink-2)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (min-width:900px){.carga{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* Portada en movimiento */
+.gate .ph{opacity:0;transition:opacity 1.2s ease}
+.gate .ph.on{opacity:1}
+.gate figcaption{transition:opacity .45s ease}
+.gate figcaption.fade{opacity:0}
+.js-anim .gate .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,.1,.2,1) .2s forwards}
+.js-anim .gate .cr{opacity:0;transform:translateY(-6px);animation:drop .45s ease forwards}
+.js-anim .gate .orn{opacity:0;animation:fadein .6s ease 1.5s forwards}
+.js-anim .hero-text>*{opacity:0;transform:translateY(22px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js-anim .hero-text>*:nth-child(1){animation-delay:.05s}
+.js-anim .hero-text>*:nth-child(2){animation-delay:.25s}
+.js-anim .hero-text>*:nth-child(3){animation-delay:.45s}
+.js-anim .hero-text>*:nth-child(4){animation-delay:.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes fadein{to{opacity:1}}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* Marquesina */
+.marq{background:var(--navy);color:var(--cream);overflow:hidden;padding:20px 0 26px;border-top:1px solid var(--line-n)}
+.mq-row{display:flex;align-items:center;gap:26px;white-space:nowrap;font:400 clamp(32px,6.5vw,60px)/1.1 var(--serif);will-change:transform;width:max-content}
+.mq-row b{width:13px;height:13px;border-radius:50%;background:var(--terra-l);flex:none}
+.mq-row.alt{font:500 clamp(17px,2.6vw,24px)/1.2 var(--sans);color:rgba(245,241,232,.72);margin-top:12px;gap:22px}
+.mq-row.alt b{width:8px;height:8px;background:var(--olive)}
+
+/* Aparecer al bajar */
+.js-anim .sec-head>*,.js-anim .pts li,.js-anim .prod,.js-anim .weigh,.js-anim .extra p,.js-anim #f>*,.js-anim .direct>div,.js-anim .cal-note{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js-anim .two>div:first-child .pts li{transform:translateX(-36px)}
+.js-anim .two>div:last-child .pts li{transform:translateX(36px)}
+.js-anim .two h3{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-anim .vis{opacity:1!important;transform:none!important}
+
+/* Escenas fijas */
+.scene{position:relative}
+.js-anim .scene{height:300vh}
+.js-anim #carga.scene{height:320vh}
+.pin{display:flex;align-items:center;padding:72px 0}
+.js-anim .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:0}
+#como{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#como h2{margin-bottom:34px}
+.track{position:relative;height:120px;margin:0 0 26px}
+.tline{position:absolute;left:8%;right:8%;top:84px;height:3px;background:var(--line);border-radius:2px}
+.tline i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--terra);border-radius:2px}
+.st{position:absolute;top:62px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--paper);border:2px solid var(--line);color:var(--ink-2);display:grid;place-items:center;transition:border-color .4s,color .4s,background-color .4s}
+.st svg{width:24px;height:24px}
+.st.yj svg{width:18px;height:24px}
+.st.on{border-color:var(--terra);color:var(--terra)}
+.crate{position:absolute;left:8%;top:14px;width:56px;margin-left:-28px;will-change:transform}
+.crate svg{width:100%;height:auto;display:block}
+.steps2{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps2 li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;opacity:.32;transition:opacity .45s ease}
+.steps2 li.on{opacity:1}
+.steps2 .n{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--terra);color:var(--terra);font:400 18px/35px var(--serif);text-align:center}
+.steps2 h3{margin-bottom:4px}
+.steps2 p{color:var(--ink-2)}
+.rm .steps2 li{opacity:1}
+#como .weekly{margin-top:26px}
+@media (min-width:900px){.steps2{grid-template-columns:repeat(3,1fr);gap:32px}.track{height:150px}.tline{top:104px}.st{top:80px;width:56px;height:56px;margin-left:-28px}.crate{width:72px;margin-left:-36px;top:22px}}
+
+#carga .pin{background:var(--paper)}
+.caps{display:grid;margin:22px 0 0}
+.cap{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.cap.on{opacity:1;transform:none}
+.cap dt{font-weight:600}
+.cap dd{margin:4px 0 0;color:var(--ink-2);max-width:40ch}
+.rm .caps{gap:14px}.rm .cap{grid-area:auto;opacity:1;transform:none}
+.dots{display:flex;gap:8px;margin-top:20px}
+.dots i{width:26px;height:4px;border-radius:2px;background:var(--line);transition:background-color .4s}
+.dots i.on{background:var(--terra)}
+.rm .dots{display:none}
+.rear{will-change:transform;transform-origin:50% 60%}
+.pallet{will-change:transform}
 
 /* WhatsApp flotante (móvil) */
 .float{position:fixed;right:16px;bottom:16px;z-index:10;box-shadow:0 6px 20px rgba(27,42,78,.28);transition:opacity .2s,transform .2s}
@@ -318,22 +391,28 @@ footer .brand{margin:0;color:var(--cream)}
       <p class="who"><strong>Youssef Sadeq Jarir</strong>, comercial de fruta en Huelva</p>
     </div>
 
-    <figure class="gate">
+    <figure class="gate" id="gate">
       <svg viewBox="0 0 160 200" role="img" aria-labelledby="gate-t">
-        <title id="gate-t">Túnel de fresas en una finca de Huelva, visto a través de la puerta de Youjari</title>
+        <title id="gate-t">Fresa, arándano, frambuesa y mora de Huelva vistos a través de la puerta de Youjari</title>
         <defs><clipPath id="win"><path d="M36 194 V100 A44 44 0 0 1 124 100 V194 Z"/></clipPath></defs>
-        <g clip-path="url(#win)"><image class="photo" href="img/invernadero.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/></g>
-        <path class="ln" style="stroke-width:1.6px" d="M22 34 H138 V194 H22 Z"/>
-        <path class="ln" style="stroke-width:1.6px" d="M36 194 V100 A44 44 0 0 1 124 100 V194"/>
-        <path class="ln" style="stroke-width:.8px" d="M30 194 V100 A50 50 0 0 1 130 100 V194"/>
-        <path d="M28 34 V28 H31 V23 H37 V28 H40 V34 Z M52 34 V28 H55 V23 H61 V28 H64 V34 Z M74 34 V28 H77 V23 H83 V28 H86 V34 Z M96 34 V28 H99 V23 H105 V28 H108 V34 Z M120 34 V28 H123 V23 H129 V28 H132 V34 Z" fill="#E08A62"/>
-        <path class="ln" style="stroke-width:1px" d="M26.5 43.5 H33.5 V50.5 H26.5 Z M30 42 L35 47 L30 52 L25 47 Z M126.5 43.5 H133.5 V50.5 H126.5 Z M130 42 L135 47 L130 52 L125 47 Z"/>
-        <path class="ln" style="stroke-width:1.6px;stroke-linecap:round" d="M8 194 H152"/>
+        <g clip-path="url(#win)"><rect x="34" y="54" width="92" height="142" fill="#22335A"/><image class="ph on" href="img/fresa.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/><image class="ph" href="img/arandano.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/><image class="ph" href="img/frambuesa.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/><image class="ph" href="img/mora.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/></g>
+        <path class="ln dr" pathLength="1" style="stroke-width:1.6px" d="M22 34 H138 V194 H22 Z"/>
+        <path class="ln dr" pathLength="1" style="stroke-width:1.6px;animation-delay:.45s" d="M36 194 V100 A44 44 0 0 1 124 100 V194"/>
+        <path class="ln dr" pathLength="1" style="stroke-width:.8px;animation-delay:.6s" d="M30 194 V100 A50 50 0 0 1 130 100 V194"/>
+        <path class="cr" style="animation-delay:1.00s" d="M28 34 V28 H31 V23 H37 V28 H40 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.09s" d="M52 34 V28 H55 V23 H61 V28 H64 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.18s" d="M74 34 V28 H77 V23 H83 V28 H86 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.27s" d="M96 34 V28 H99 V23 H105 V28 H108 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.36s" d="M120 34 V28 H123 V23 H129 V28 H132 V34 Z" fill="#E08A62"/>
+        <path class="ln orn" style="stroke-width:1px" d="M26.5 43.5 H33.5 V50.5 H26.5 Z M30 42 L35 47 L30 52 L25 47 Z M126.5 43.5 H133.5 V50.5 H126.5 Z M130 42 L135 47 L130 52 L125 47 Z"/>
+        <path class="ln dr" pathLength="1" style="stroke-width:1.6px;stroke-linecap:round;animation-delay:.1s" d="M8 194 H152"/>
       </svg>
-      <figcaption>Fresa en túnel, en una finca de Huelva</figcaption>
+      <figcaption id="gate-cap">Fresa de Huelva</figcaption>
     </figure>
   </div>
 </section>
+
+<div class="marq" aria-hidden="true">
+  <div class="mq-row" data-v="-0.45"><span>Fresa</span><b></b><span>Frambuesa</span><b></b><span>Arándano</span><b></b><span>Mora</span><b></b><span>Fresa</span><b></b><span>Frambuesa</span><b></b><span>Arándano</span><b></b><span>Mora</span><b></b><span>Fresa</span><b></b><span>Frambuesa</span><b></b><span>Arándano</span><b></b><span>Mora</span><b></b></div>
+  <div class="mq-row alt" data-v="0.3"><span>Programas semanales</span><b></b><span>De octubre a junio</span><b></b><span>España y Europa</span><b></b><span>Palés mixtos</span><b></b><span>Programas semanales</span><b></b><span>De octubre a junio</span><b></b><span>España y Europa</span><b></b><span>Palés mixtos</span><b></b><span>Programas semanales</span><b></b><span>De octubre a junio</span><b></b><span>España y Europa</span><b></b><span>Palés mixtos</span><b></b></div>
+</div>
+
 
 <section class="sec" id="campana" aria-labelledby="h-campana">
   <div class="wrap">
@@ -346,17 +425,24 @@ footer .brand{margin:0;color:var(--cream)}
   </div>
 </section>
 
-<section class="sec" id="como" aria-labelledby="h-como">
-  <div class="wrap">
-    <div class="sec-head">
+<section class="scene" id="como" aria-labelledby="h-como">
+  <div class="pin">
+    <div class="wrap">
       <h2 id="h-como">Cómo trabajo</h2>
+      <div class="track" aria-hidden="true">
+        <div class="tline"><i id="tfill"></i></div>
+        <span class="st" style="left:8%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10.5 12 5l9 5.5V20H3z"/><path d="M7.5 20v-6h9v6M7.5 17h9"/></svg></span>
+        <span class="st yj" style="left:50%"><svg viewBox="16 22 128 178"><path d="M30 40 V33 H35 V26 H45 V33 H50 V40 Z M70 40 V33 H75 V26 H85 V33 H90 V40 Z M110 40 V33 H115 V26 H125 V33 H130 V40 Z" fill="currentColor"/><path d="M26 40 H134 V190 H26 Z M43.46 190 L43.46 116.27 A40 40 0 1 1 116.54 116.27 L116.54 190" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/></svg></span>
+        <span class="st" style="left:92%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13z"/><path d="M4 9c0 1.4 1.1 2.5 2.7 2.5S9.3 10.4 9.3 9c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.4 20 9"/><path d="M5.5 11.5V20h13v-8.5M10 20v-5h4v5"/></svg></span>
+        <div class="crate" id="crate"><svg viewBox="0 0 48 36" aria-hidden="true"><circle cx="11" cy="9" r="5" fill="#A64B28"/><circle cx="19" cy="8" r="5" fill="#E08A62"/><circle cx="27" cy="9" r="5" fill="#A64B28"/><circle cx="35" cy="8" r="5" fill="#8A97B3"/><circle cx="15" cy="12" r="5" fill="#6F7D46"/><circle cx="31" cy="12" r="5" fill="#A64B28"/><rect x="3" y="12" width="42" height="22" rx="2" fill="#C9A06B"/><path d="M3 19.5H45M3 27H45" stroke="#A9824F" stroke-width="1.6"/><rect x="3" y="12" width="4" height="22" fill="#B48C58"/><rect x="41" y="12" width="4" height="22" fill="#B48C58"/></svg></div>
+      </div>
+      <ol class="steps2" id="steps2">
+        <li class="on"><span class="n">1</span><div><h3>Almacén del productor</h3><p>La fruta sale con la confección y la calidad de cada almacén.</p></div></li>
+        <li><span class="n">2</span><div><h3>Youjari Fruits</h3><p>Cierro el programa con la cadena y coordino las cargas.</p></div></li>
+        <li><span class="n">3</span><div><h3>Plataforma de la cadena</h3><p>La fruta llega a la plataforma y de ahí a las tiendas.</p></div></li>
+      </ol>
+      <p class="weekly"><strong>Programas semanales.</strong> Se cierran cada semana, que es como compran normalmente las cadenas.</p>
     </div>
-    <ol class="steps">
-      <li><h3>Almacén del productor</h3><p>La fruta sale con la confección y la calidad de cada almacén.</p></li>
-      <li><h3>Youjari Fruits</h3><p>Cierro el programa con la cadena y coordino las cargas.</p></li>
-      <li><h3>Plataforma de la cadena</h3><p>La fruta llega a la plataforma y de ahí a las tiendas.</p></li>
-    </ol>
-    <p class="weekly"><strong>Programas semanales.</strong> Se cierran cada semana, que es como compran normalmente las cadenas.</p>
   </div>
 </section>
 
@@ -418,19 +504,19 @@ footer .brand{margin:0;color:var(--cream)}
     </div>
     <div class="prods">
       <article class="prod">
-        <img src="img/fresa.jpg" alt="Fresas en barqueta" width="520" height="520" loading="lazy">
+        <span class="ph"><img src="img/fresa.jpg" alt="Fresas en barqueta" width="520" height="520" loading="lazy"></span>
         <div><h3>Fresa</h3><ul><li>10×500 g, tapa o flow</li><li>Caja de madera de 1 kg</li><li>12×400 g</li><li>10×250 g</li><li>8×600 g</li></ul></div>
       </article>
       <article class="prod">
-        <img src="img/arandano.jpg" alt="Arándanos en cajas de campo" width="520" height="520" loading="lazy">
+        <span class="ph"><img src="img/arandano.jpg" alt="Arándanos en cajas de campo" width="520" height="520" loading="lazy"></span>
         <div><h3>Arándano</h3><ul><li>12×125 g</li><li>Cubo de 250 g</li><li>Cubo de 500 g</li><li>Granel de campo, 3 kg</li></ul></div>
       </article>
       <article class="prod">
-        <img src="img/frambuesa.jpg" alt="Barqueta de frambuesas en la mano" width="520" height="520" loading="lazy">
+        <span class="ph"><img src="img/frambuesa.jpg" alt="Barqueta de frambuesas en la mano" width="520" height="520" loading="lazy"></span>
         <div><h3>Frambuesa</h3><ul><li>10×250 g</li><li>12×125 g</li></ul></div>
       </article>
       <article class="prod">
-        <img src="img/mora.jpg" alt="Barqueta de moras en la mano" width="520" height="520" loading="lazy">
+        <span class="ph"><img src="img/mora.jpg" alt="Barqueta de moras en la mano" width="520" height="520" loading="lazy"></span>
         <div><h3>Mora</h3><ul><li>12×125 g</li><li>10×250 g</li></ul></div>
       </article>
     </div>
@@ -460,17 +546,19 @@ footer .brand{margin:0;color:var(--cream)}
   </div>
 </section>
 
-<section class="sec" id="carga" aria-labelledby="h-carga">
-  <div class="wrap carga">
-    <div class="fact">
-      <h2 id="h-carga">Carga y entregas</h2>
-      <dl>
-        <div><dt>Lo normal</dt><dd>El transporte es del cliente y carga en el almacén del productor.</dd></div>
-        <div><dt>Palés</dt><dd>De un solo producto o mixtos: fresa con frambuesa, arándano con fresa y otras combinaciones.</dd></div>
-        <div><dt>En España, cuando hace falta</dt><dd>Entrega en Mercamadrid, Mercazaragoza o Mercabarna.</dd></div>
-      </dl>
-    </div>
-    <figure class="trailer" id="trailer" aria-label="Camión frigorífico abriendo las puertas, con dos palés mixtos de berries">
+<section class="scene" id="carga" aria-labelledby="h-carga">
+  <div class="pin">
+    <div class="wrap carga">
+      <div class="fact">
+        <h2 id="h-carga">Carga y entregas</h2>
+        <dl class="caps" id="caps">
+          <div class="cap on"><dt>Lo normal</dt><dd>El transporte es del cliente y carga en el almacén del productor.</dd></div>
+          <div class="cap"><dt>Palés</dt><dd>De un solo producto o mixtos: fresa con frambuesa, arándano con fresa y otras combinaciones.</dd></div>
+          <div class="cap"><dt>En España, cuando hace falta</dt><dd>Entrega en Mercamadrid, Mercazaragoza o Mercabarna.</dd></div>
+        </dl>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <figure class="trailer" id="trailer" aria-label="Camión frigorífico abriendo las puertas, con dos palés mixtos de berries">
       <div class="rear">
         <div class="hold">
           <div class="pallet"><i style="background:#A64B28"></i><i style="background:#E08A62"></i><i style="background:#A64B28"></i><i style="background:#E08A62"></i><i style="background:#A64B28"></i><i style="background:#E08A62"></i><i style="background:#A64B28"></i><i style="background:#E08A62"></i><b></b></div>
@@ -482,6 +570,7 @@ footer .brand{margin:0;color:var(--cream)}
       <div class="under" aria-hidden="true"><span></span><em></em><span></span></div>
       <figcaption class="legend"><span><i style="background:#A64B28"></i>Fresa</span><span><i style="background:#E08A62"></i>Frambuesa</span><span><i style="background:#8A97B3"></i>Arándano</span><span><i style="background:#6F7D46"></i>Mora</span></figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -675,12 +764,45 @@ footer .brand{margin:0;color:var(--cream)}
     }else pick(0);
   })();
 
-  // Ruta y puertas: se mueven al bajar
+  // Todo lo que se mueve al bajar
   (function(){
+    var vh=window.innerHeight;
+    function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+    function ease(t){return 1-Math.pow(1-t,3);}
+    function inout(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+
+    // Portada: las frutas van cambiando dentro de la puerta
+    var phs=[].slice.call(document.querySelectorAll('#gate .ph')),cap=document.getElementById('gate-cap'),gate=document.getElementById('gate');
+    var NOM=['Fresa de Huelva','Arándano de Huelva','Frambuesa de Huelva','Mora de Huelva'],gi=0;
+    if(!RM)setInterval(function(){
+      phs[gi].classList.remove('on');gi=(gi+1)%phs.length;phs[gi].classList.add('on');
+      cap.classList.add('fade');setTimeout(function(){cap.textContent=NOM[gi];cap.classList.remove('fade');},450);
+    },3200);
+
+    // Aparecer al bajar, con un poco de escalonado
+    var R=document.querySelectorAll('.sec-head>*,.pts li,.two h3,.prod,.weigh,.extra p,#f>*,.direct>div,.cal-note');
+    if(!RM&&'IntersectionObserver' in window){
+      [].forEach.call(R,function(el){var sib=[].indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',Math.min(sib,6)*0.09+'s');});
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -8% 0px'});
+      [].forEach.call(R,function(el){io.observe(el);});
+    }
+
+    // Marquesina
+    var rows=[].slice.call(document.querySelectorAll('.mq-row')),rw=[];
+    function measure(){rw=rows.map(function(r){return r.scrollWidth/3;});}
+
+    // Cómo trabajo
+    var como=document.getElementById('como'),crate=document.getElementById('crate'),tfill=document.getElementById('tfill');
+    var sts=[].slice.call(como.querySelectorAll('.st')),stl=[].slice.call(document.querySelectorAll('#steps2 li'));
+    // Carga
+    var carga=document.getElementById('carga'),rear=carga.querySelector('.rear'),dl=carga.querySelector('.door.l'),dr=carga.querySelector('.door.r');
+    var pals=[].slice.call(carga.querySelectorAll('.pallet')),caps=[].slice.call(carga.querySelectorAll('.cap')),dts=[].slice.call(carga.querySelectorAll('.dots i'));
+    // Ruta
     var rt=document.getElementById('route'),svg=rt.querySelector('.rail'),base=svg.querySelector('.base'),prog=svg.querySelector('.prog'),trk=document.getElementById('trk');
     var lis=[].slice.call(rt.querySelectorAll('.stops li')),L=0,lens=[],y0=0,y1=1;
     var meas=document.createElementNS('http://www.w3.org/2000/svg','path');svg.appendChild(meas);meas.setAttribute('fill','none');
     function build(){
+      vh=window.innerHeight;measure();
       var h=rt.offsetHeight;svg.setAttribute('viewBox','0 0 64 '+h);svg.style.height=h+'px';
       var pts=lis.map(function(li){return {x:32,y:li.offsetTop+14};});
       var d='M32 '+pts[0].y;lens=[0];
@@ -690,18 +812,41 @@ footer .brand{margin:0;color:var(--cream)}
       base.setAttribute('d',d);prog.setAttribute('d',d);L=prog.getTotalLength();
       prog.style.strokeDasharray=L;y0=pts[0].y;y1=pts[pts.length-1].y;
     }
-    var tr=document.getElementById('trailer'),dl=tr.querySelector('.door.l'),dr=tr.querySelector('.door.r');
-    function ease(t){return 1-Math.pow(1-t,3);}
+    var phImgs=[].slice.call(document.querySelectorAll('.prod .ph img'));
+    function sceneP(el){var r=el.getBoundingClientRect(),span=r.height-vh;return span>0?clamp(-r.top/span,0,1):1;}
+
     function update(){
-      var vh=window.innerHeight,r=rt.getBoundingClientRect();
-      var p=RM?1:clamp((vh*0.6-(r.top+y0))/(y1-y0),0,1),len=p*L;
+      var y=window.scrollY||window.pageYOffset;
+      // portada
+      if(!RM&&y<vh*1.2)gate.style.transform='translateY('+(y*0.12).toFixed(1)+'px)';
+      // marquesina
+      rows.forEach(function(r,i){var v=parseFloat(r.getAttribute('data-v')),W=rw[i]||1,x=(y*Math.abs(v))%W;
+        r.style.transform='translateX('+(v<0?-x:x-W).toFixed(1)+'px)';});
+      // cómo trabajo
+      var p=RM?1:sceneP(como);
+      var pos=p<.18?0:p<.42?inout(seg(p,.18,.42))*.5:p<.58?.5:p<.82?.5+inout(seg(p,.58,.82))*.5:1;
+      var hop=(p>.18&&p<.42)?Math.sin(Math.PI*seg(p,.18,.42)):(p>.58&&p<.82)?Math.sin(Math.PI*seg(p,.58,.82)):0;
+      crate.style.left=(8+pos*84)+'%';crate.style.transform='translateY('+(-hop*16).toFixed(1)+'px) rotate('+(hop*-6).toFixed(1)+'deg)';
+      tfill.style.width=(pos*100)+'%';
+      var act=pos<.25?0:pos<.75?1:2;
+      stl.forEach(function(li,i){li.classList.toggle('on',RM||i===act);});
+      sts.forEach(function(s,i){s.classList.toggle('on',i<=act);});
+      // carga
+      var q=RM?1:sceneP(carga);
+      var open=ease(seg(q,.04,.36)),zoom=inout(seg(q,.4,.66)),stage=q<.38?0:q<.7?1:2;
+      dl.style.transform='rotateY('+(-110*open)+'deg)';dr.style.transform='rotateY('+(110*open)+'deg)';
+      rear.style.transform='scale('+(1+0.28*zoom).toFixed(3)+')';
+      pals.forEach(function(pl,i){pl.style.transform='translateY('+((1-ease(seg(q,.3+i*.06,.56+i*.06)))*30).toFixed(1)+'px)';});
+      caps.forEach(function(c,i){c.classList.toggle('on',RM||i===stage);});
+      dts.forEach(function(d,i){d.classList.toggle('on',i<=stage);});
+      // ruta
+      var r=rt.getBoundingClientRect(),pr=RM?1:clamp((vh*0.6-(r.top+y0))/(y1-y0),0,1),len=pr*L;
       prog.style.strokeDashoffset=(L-len);
       var pt=prog.getPointAtLength(len);trk.style.transform='translate('+pt.x+'px,'+pt.y+'px)';
       lis.forEach(function(li,i){li.classList.toggle('on',len>=lens[i]-1);});
-      var q=1;
-      if(!RM){var tb=tr.getBoundingClientRect();q=clamp((vh*0.92-tb.top)/(vh*0.55),0,1);}
-      var ag=110*ease(q);
-      dl.style.transform='rotateY('+(-ag)+'deg)';dr.style.transform='rotateY('+ag+'deg)';
+      // fotos de formatos
+      if(!RM)phImgs.forEach(function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
+        var o=((b.top+b.height/2)-vh/2)/vh;im.style.transform='translateY('+(o*-22).toFixed(1)+'px) scale(1.14)';});
     }
     var tick=false;
     function onScroll(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update();});}}
