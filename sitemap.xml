@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://youjarifruits.com/</loc><lastmod>2026-12-19</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://youjarifruits.com/</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://youjarifruits.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://youjarifruits.com/en/"/><xhtml:link rel="alternate" hreflang="fr" href="https://youjarifruits.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://youjarifruits.com/de/"/></url>
+  <url><loc>https://youjarifruits.com/en/</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://youjarifruits.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://youjarifruits.com/en/"/><xhtml:link rel="alternate" hreflang="fr" href="https://youjarifruits.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://youjarifruits.com/de/"/></url>
+  <url><loc>https://youjarifruits.com/fr/</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://youjarifruits.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://youjarifruits.com/en/"/><xhtml:link rel="alternate" hreflang="fr" href="https://youjarifruits.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://youjarifruits.com/de/"/></url>
+  <url><loc>https://youjarifruits.com/de/</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://youjarifruits.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://youjarifruits.com/en/"/><xhtml:link rel="alternate" hreflang="fr" href="https://youjarifruits.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://youjarifruits.com/de/"/></url>
   <url><loc>https://youjarifruits.com/aviso-legal.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://youjarifruits.com/privacidad.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
