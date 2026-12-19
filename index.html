@@ -85,17 +85,12 @@ p{margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .who{margin-top:26px;font-size:15px;color:rgba(245,241,232,.7)}
 .who strong{color:var(--cream);font-weight:500}
-.gate{margin:0 auto;width:min(100%,440px)}
-.gate svg{width:100%;height:auto;overflow:visible}
-.gate .ln{fill:none;stroke:var(--terra-l);vector-effect:non-scaling-stroke}
-.gate figcaption{font-size:13.5px;color:rgba(245,241,232,.62);text-align:center;padding:12px 0 22px}
 @media (min-width:900px){
   .hero{padding-top:56px}
   .hero .wrap{grid-template-columns:1.15fr .85fr;gap:56px}
   .hero-text{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .gate{will-change:transform}
 }
 
 /* Secciones */
@@ -271,13 +266,6 @@ footer .brand{margin:0;color:var(--cream)}
 @media (min-width:900px){.carga{grid-template-columns:1fr 1fr;gap:80px}}
 
 /* Portada en movimiento */
-.gate .ph{opacity:0;transition:opacity 1.2s ease}
-.gate .ph.on{opacity:1}
-.gate figcaption{transition:opacity .45s ease}
-.gate figcaption.fade{opacity:0}
-.js-anim .gate .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,.1,.2,1) .2s forwards}
-.js-anim .gate .cr{opacity:0;transform:translateY(-6px);animation:drop .45s ease forwards}
-.js-anim .gate .orn{opacity:0;animation:fadein .6s ease 1.5s forwards}
 .js-anim .hero-text>*{opacity:0;transform:translateY(22px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
 .js-anim .hero-text>*:nth-child(1){animation-delay:.05s}
 .js-anim .hero-text>*:nth-child(2){animation-delay:.25s}
@@ -343,6 +331,39 @@ footer .brand{margin:0;color:var(--cream)}
 .rear{will-change:transform;transform-origin:50% 60%}
 .pallet{will-change:transform}
 
+/* Portada centrada con el logo */
+.hero{padding:36px 0 64px}
+.hero .wrap.hero-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.hero-c .hero-text{display:flex;flex-direction:column;align-items:center;padding:0}
+.hero-c h1{max-width:18ch;margin:34px auto 0;font-size:clamp(30px,5.4vw,52px);text-wrap:balance}
+.hero-c .lede{text-wrap:pretty}
+.hero-c .lede{margin-left:auto;margin-right:auto;max-width:46ch}
+.hero-c .cta{justify-content:center}
+.logo-big{display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+.lg-sym{width:clamp(128px,34vw,176px);height:auto;display:block;overflow:visible}
+.lw{display:flex;flex-direction:column;align-items:center;margin-top:22px}
+.w1{position:relative;left:.063em;font:400 clamp(38px,10.5vw,62px)/1 var(--serif);letter-spacing:.3em;padding-left:.3em;color:var(--cream)}
+.w2{display:flex;align-items:center;gap:14px;margin-top:14px}
+.w2 i{display:block;width:clamp(26px,7vw,40px);height:1px;background:var(--terra-l)}
+.w2 b{font:400 clamp(11px,2.8vw,15px)/1 var(--serif);letter-spacing:.9em;padding-left:.9em;color:var(--cream)}
+.w3{margin-top:14px;font:400 clamp(9.5px,2.4vw,12px)/1 var(--sans);letter-spacing:.45em;padding-left:.45em;color:rgba(245,241,232,.62)}
+.top .brand{visibility:hidden}
+@media (min-width:900px){.hero{padding:48px 0 88px}.hero .wrap.hero-c{grid-template-columns:none}}
+.js-anim .lg-sym g{transform-box:fill-box}
+.js-anim .lg-frame{opacity:0;transform-origin:50% 100%;transform:scale(.92);animation:lgin 1s cubic-bezier(.2,.7,.2,1) .1s forwards}
+.js-anim .lg-cren{opacity:0;transform:translateY(-10px);animation:lgdrop .6s ease .6s forwards}
+.js-anim .lg-plant{opacity:0;transform-origin:50% 100%;transform:scaleY(0);animation:lggrow 1.1s cubic-bezier(.3,.8,.3,1) .75s forwards}
+.js-anim .lg-berry{opacity:0;transform-origin:50% 50%;transform:scale(.4);animation:lgin .5s cubic-bezier(.3,1.6,.5,1) 1.6s forwards}
+.js-anim .lw>span{opacity:0;transform:translateY(12px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.js-anim .lw .w1{animation-delay:.9s}.js-anim .lw .w2{animation-delay:1.1s}.js-anim .lw .w3{animation-delay:1.3s}
+.js-anim .hero-c .hero-text>*:nth-child(1){animation-delay:1.45s}
+.js-anim .hero-c .hero-text>*:nth-child(2){animation-delay:1.6s}
+.js-anim .hero-c .hero-text>*:nth-child(3){animation-delay:1.75s}
+.js-anim .hero-c .hero-text>*:nth-child(4){animation-delay:1.9s}
+@keyframes lgin{to{opacity:1;transform:none}}
+@keyframes lgdrop{to{opacity:1;transform:none}}
+@keyframes lggrow{to{opacity:1;transform:none}}
+
 /* WhatsApp flotante (móvil) */
 .float{position:fixed;right:16px;bottom:16px;z-index:10;box-shadow:0 6px 20px rgba(27,42,78,.28);transition:opacity .2s,transform .2s}
 .float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -378,7 +399,15 @@ footer .brand{margin:0;color:var(--cream)}
 
 <main>
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap">
+  <div class="wrap hero-c">
+    <div class="logo-big" id="logo-big" role="img" aria-label="Youjari Fruits. De la raíz a la ruta">
+      <svg class="lg-sym" viewBox="16 22 128 178" aria-hidden="true"><g class="lg-frame"><path d="M26 40 H134 V190 H26 Z" fill="none" stroke="#E08A62" stroke-width="2.2"></path><path d="M43.46 190 L43.46 116.27 A40 40 0 1 1 116.54 116.27 L116.54 190" fill="none" stroke="#E08A62" stroke-width="2.2" stroke-linejoin="round"></path><path d="M48.03 190 L48.03 114.24 A35 35 0 1 1 111.97 114.24 L111.97 190" fill="none" stroke="#E08A62" stroke-width="0.8"></path><path d="M34.5 50.5 L41.5 50.5 L41.5 57.5 L34.5 57.5 Z" fill="none" stroke="#E08A62" stroke-width="1" stroke-linejoin="miter"></path><path d="M38 49.05 L42.95 54 L38 58.95 L33.05 54 Z" fill="none" stroke="#E08A62" stroke-width="1" stroke-linejoin="miter"></path><path d="M118.5 50.5 L125.5 50.5 L125.5 57.5 L118.5 57.5 Z" fill="none" stroke="#E08A62" stroke-width="1" stroke-linejoin="miter"></path><path d="M122 49.05 L126.95 54 L122 58.95 L117.05 54 Z" fill="none" stroke="#E08A62" stroke-width="1" stroke-linejoin="miter"></path><path d="M18 190 H142" fill="none" stroke="#E08A62" stroke-width="2.2" stroke-linecap="round"></path></g><g class="lg-cren"><path d="M30.8 40 V34 H32.8 V30 H34.8 V27 H38.8 V30 H40.8 V34 H42.8 V40 Z M52.4 40 V34 H54.4 V30 H56.4 V27 H60.4 V30 H62.4 V34 H64.4 V40 Z M74 40 V34 H76 V30 H78 V27 H82 V30 H84 V34 H86 V40 Z M95.6 40 V34 H97.6 V30 H99.6 V27 H103.6 V30 H105.6 V34 H107.6 V40 Z M117.2 40 V34 H119.2 V30 H121.2 V27 H125.2 V30 H127.2 V34 H129.2 V40 Z" fill="#E08A62"></path></g><g class="lg-plant"><path d="M80 190 C77 194 72 196 66 197" fill="none" stroke="#A9B784" stroke-width="1.3" stroke-linecap="round"></path><path d="M80 190 C83 194 88 196 94 197" fill="none" stroke="#A9B784" stroke-width="1.3" stroke-linecap="round"></path><path d="M80 190 C80 192.5 80 195 80 197" fill="none" stroke="#A9B784" stroke-width="1.3" stroke-linecap="round"></path><path d="M80 190 C80 170 80 150 80 126" fill="none" stroke="#A9B784" stroke-width="2.2" stroke-linecap="round"></path><path d="M80 126 C79.5 116 73 105 64 96" fill="none" stroke="#A9B784" stroke-width="2" stroke-linecap="round"></path><path d="M80 126 C80.5 116 87 105 96 96" fill="none" stroke="#A9B784" stroke-width="2" stroke-linecap="round"></path><path d="M80 170 C74 164 68 162 62 161" fill="none" stroke="#A9B784" stroke-width="1.6" stroke-linecap="round"></path><path d="M80 170 C86 164 92 162 98 161" fill="none" stroke="#A9B784" stroke-width="1.6" stroke-linecap="round"></path><path d="M80 148 C75 141 69 137 63 135" fill="none" stroke="#A9B784" stroke-width="1.6" stroke-linecap="round"></path><path d="M80 148 C85 141 91 137 97 135" fill="none" stroke="#A9B784" stroke-width="1.6" stroke-linecap="round"></path><path d="M64 96 C58.85 95.96 55.48 92.21 55.97 87.08 C61.12 87.13 64.5 90.87 64 96 Z" fill="#A9B784"></path><path d="M96 96 C95.5 90.87 98.88 87.13 104.03 87.08 C104.52 92.21 101.15 95.96 96 96 Z" fill="#A9B784"></path><path d="M62 161 C57.91 164.14 52.95 163.26 50.18 158.92 C54.27 155.78 59.23 156.65 62 161 Z" fill="#A9B784"></path><path d="M98 161 C100.77 156.65 105.73 155.78 109.82 158.92 C107.05 163.26 102.09 164.14 98 161 Z" fill="#A9B784"></path><path d="M63 135 C58.24 136.97 53.67 134.84 52.12 129.93 C56.88 127.96 61.45 130.09 63 135 Z" fill="#A9B784"></path><path d="M97 135 C98.55 130.09 103.12 127.96 107.88 129.93 C106.33 134.84 101.76 136.97 97 135 Z" fill="#A9B784"></path></g><g class="lg-berry"><circle cx="70.5" cy="167.2" r="2.6" fill="#E08A62"></circle><circle cx="89.5" cy="167.2" r="2.6" fill="#E08A62"></circle><circle cx="71.5" cy="143.2" r="2.6" fill="#E08A62"></circle><circle cx="88.5" cy="143.2" r="2.6" fill="#E08A62"></circle></g></svg>
+      <div class="lw" aria-hidden="true">
+        <span class="w1">YOUJARI</span>
+        <span class="w2"><i></i><b>FRUITS</b><i></i></span>
+        <span class="w3">DE LA RAÍZ A LA RUTA</span>
+      </div>
+    </div>
     <div class="hero-text">
       <h1 id="h1">Berries de Huelva para supermercados de España y Europa</h1>
       <p class="lede">Fresa, frambuesa, arándano y mora en programas semanales. Trabajo entre el almacén del productor y la plataforma de la cadena: cierro el programa y coordino las cargas.</p>
@@ -390,21 +419,6 @@ footer .brand{margin:0;color:var(--cream)}
       </div>
       <p class="who"><strong>Youssef Sadeq Jarir</strong>, comercial de fruta en Huelva</p>
     </div>
-
-    <figure class="gate" id="gate">
-      <svg viewBox="0 0 160 200" role="img" aria-labelledby="gate-t">
-        <title id="gate-t">Fresa, arándano, frambuesa y mora de Huelva vistos a través de la puerta de Youjari</title>
-        <defs><clipPath id="win"><path d="M36 194 V100 A44 44 0 0 1 124 100 V194 Z"/></clipPath></defs>
-        <g clip-path="url(#win)"><rect x="34" y="54" width="92" height="142" fill="#22335A"/><image class="ph on" href="img/fresa.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/><image class="ph" href="img/arandano.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/><image class="ph" href="img/frambuesa.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/><image class="ph" href="img/mora.jpg" x="34" y="54" width="92" height="142" preserveAspectRatio="xMidYMid slice"/></g>
-        <path class="ln dr" pathLength="1" style="stroke-width:1.6px" d="M22 34 H138 V194 H22 Z"/>
-        <path class="ln dr" pathLength="1" style="stroke-width:1.6px;animation-delay:.45s" d="M36 194 V100 A44 44 0 0 1 124 100 V194"/>
-        <path class="ln dr" pathLength="1" style="stroke-width:.8px;animation-delay:.6s" d="M30 194 V100 A50 50 0 0 1 130 100 V194"/>
-        <path class="cr" style="animation-delay:1.00s" d="M28 34 V28 H31 V23 H37 V28 H40 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.09s" d="M52 34 V28 H55 V23 H61 V28 H64 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.18s" d="M74 34 V28 H77 V23 H83 V28 H86 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.27s" d="M96 34 V28 H99 V23 H105 V28 H108 V34 Z" fill="#E08A62"/><path class="cr" style="animation-delay:1.36s" d="M120 34 V28 H123 V23 H129 V28 H132 V34 Z" fill="#E08A62"/>
-        <path class="ln orn" style="stroke-width:1px" d="M26.5 43.5 H33.5 V50.5 H26.5 Z M30 42 L35 47 L30 52 L25 47 Z M126.5 43.5 H133.5 V50.5 H126.5 Z M130 42 L135 47 L130 52 L125 47 Z"/>
-        <path class="ln dr" pathLength="1" style="stroke-width:1.6px;stroke-linecap:round;animation-delay:.1s" d="M8 194 H152"/>
-      </svg>
-      <figcaption id="gate-cap">Fresa de Huelva</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -772,12 +786,8 @@ footer .brand{margin:0;color:var(--cream)}
     function inout(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
 
     // Portada: las frutas van cambiando dentro de la puerta
-    var phs=[].slice.call(document.querySelectorAll('#gate .ph')),cap=document.getElementById('gate-cap'),gate=document.getElementById('gate');
-    var NOM=['Fresa de Huelva','Arándano de Huelva','Frambuesa de Huelva','Mora de Huelva'],gi=0;
-    if(!RM)setInterval(function(){
-      phs[gi].classList.remove('on');gi=(gi+1)%phs.length;phs[gi].classList.add('on');
-      cap.classList.add('fade');setTimeout(function(){cap.textContent=NOM[gi];cap.classList.remove('fade');},450);
-    },3200);
+    var gate=document.getElementById('logo-big');
+
 
     // Aparecer al bajar, con un poco de escalonado
     var R=document.querySelectorAll('.sec-head>*,.pts li,.two h3,.prod,.weigh,.extra p,#f>*,.direct>div,.cal-note');
@@ -818,7 +828,7 @@ footer .brand{margin:0;color:var(--cream)}
     function update(){
       var y=window.scrollY||window.pageYOffset;
       // portada
-      if(!RM&&y<vh*1.2)gate.style.transform='translateY('+(y*0.12).toFixed(1)+'px)';
+      if(!RM&&y<vh*1.2){gate.style.transform='translateY('+(y*0.18).toFixed(1)+'px)';gate.style.opacity=(1-clamp(y/(vh*0.7),0,1)*0.7).toFixed(3);}
       // marquesina
       rows.forEach(function(r,i){var v=parseFloat(r.getAttribute('data-v')),W=rw[i]||1,x=(y*Math.abs(v))%W;
         r.style.transform='translateX('+(v<0?-x:x-W).toFixed(1)+'px)';});
